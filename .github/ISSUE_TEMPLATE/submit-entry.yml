@@ -37,7 +37,7 @@ body:
     id: mcp_config
     attributes:
       label: MCP 配置片段
-      description: 可直接复制进客户端 mcpServers 的 JSON 配置；远程服务写端点与鉴权方式。缺此字段不予收录
+      description: 本地 MCP 与远程服务必填：可直接复制进客户端 mcpServers 的 JSON 配置（远程写端点与鉴权方式）；技能类（SKILL.md）无 MCP 配置，填技能的接入或使用方式即可
       placeholder: |
         {
           "mcpServers": {
@@ -47,8 +47,6 @@ body:
             }
           }
         }
-    validations:
-      required: true
   - type: textarea
     id: deps
     attributes:

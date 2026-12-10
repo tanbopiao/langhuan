@@ -21,11 +21,15 @@ jobs:
             const body = github.event.issue.body || '';
             const errors = [];
 
-            // 解析 GitHub issue forms 渲染格式：### 字段名\n\n值
+            // 解析 GitHub issue forms 渲染格式：### 字段名\n\n值（按字段分段，空字段不错位）
+            const fieldMap = {};
+            for (const part of body.split(/^### /m).slice(1)) {
+              const idx = part.indexOf('\n');
+              if (idx < 0) { fieldMap[part.trim()] = ''; continue; }
+              fieldMap[part.slice(0, idx).trim()] = part.slice(idx + 1).trim();
+            }
             function field(label) {
-              const re = new RegExp('### ' + label + '\\s*\\n\\n?([\\s\\S]*?)(?=\\n### |$)');
-              const m = body.match(re);
-              return m ? m[1].trim() : '';
+              return fieldMap[label] || '';
             }
 
             const type = field('类型');
@@ -36,17 +40,22 @@ jobs:
             const deps = field('依赖说明');
             const repo = field('出处');
 
+            const validTypes = ['skill（技能 / SKILL.md）', 'mcp（本地 MCP 服务器）', 'remote-mcp（远程 MCP 服务）'];
             if (!type) errors.push('「类型」未填写');
+            else if (!validTypes.includes(type)) errors.push('「类型」取值不在选项内（skill / mcp / remote-mcp），请用表单下拉选择');
             if (!name) errors.push('「名称」未填写');
             if (!oneLiner) errors.push('「一句话」未填写');
             if (!install) errors.push('「安装方式」未填写——收录标准要求可复制的安装命令或入口');
             if (!deps) errors.push('「依赖说明」未填写——运行环境、账号/密钥需求、外发数据边界缺一不可');
             if (!repo || !/^https?:\/\/.+/i.test(repo)) errors.push('「出处」未填写或不是链接');
 
-            // MCP 配置片段：JSON 可解析且含 mcpServers 对象
+            // MCP 配置片段：mcp/remote-mcp 必填且 JSON 可解析含 mcpServers；skill 类型不要求
+            const isSkill = type.startsWith('skill');
             let mcpOk = false;
             if (!mcpConfigRaw) {
-              errors.push('「MCP 配置片段」未填写——缺此字段不予收录');
+              if (!isSkill) errors.push('「MCP 配置片段」未填写——本地 MCP 与远程服务缺此字段不予收录');
+            } else if (isSkill) {
+              mcpOk = true; // 技能类填接入方式即可，不按 JSON 校验
             } else {
               // 容忍代码围栏
               const jsonText = mcpConfigRaw.replace(/```[a-z]*\n?/g, '').replace(/```/g, '').trim();

@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | wengu MCP | Agent 跨会话持久记忆服务：九工具，记录/检索/摘要 | `pip install wengu`（含 MCP 入口） | ✅ 2026-12-10 云端全链路零报错 | [GitHub](https://github.com/tanbopiao/wengu) |
 | tanze MCP | 深研报告服务：无人值守出带来源编号的报告 | `pip install tanze`（含 MCP 入口） | ✅ 无人值守云端实测 | [GitHub](https://github.com/tanbopiao/tanze) |
-| dige MCP | 迪格：结构化知识服务 | `pip install dige` | 🔍 维护者自用 | [PyPI](https://pypi.org/project/dige/) |
+| dige MCP | 迪格：结构化知识服务 | `pip install dige` | 🔍 维护者自用 | [GitHub](https://github.com/tanbopiao/dige) · [PyPI](https://pypi.org/project/dige/) |
 
 ---
 

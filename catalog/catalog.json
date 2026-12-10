@@ -1,6 +1,6 @@
 {
   "name": "琅嬛 Langhuan",
-  "description": "能办事的个人智能体的中文装备库：技能（SKILL.md）与 MCP 服务器目录，每条标注实测状态。本文件是给智能体读的结构化清单，人类可读版见 catalog/skills.md 与 catalog/mcp.md。",
+  "description": "琅嬛 Langhuan：中文优先的 AI Agent 技能与 MCP 服务器目录。mcp/remote-mcp 类型条目必含 mcp_config（本地为 mcpServers 命令配置，远程为端点与鉴权说明）；skill 类型为 SKILL.md 技能，无 MCP 配置，接入方式见 install 字段。",
   "version": "1.0.0",
   "updated_at": "2026-12-11",
   "status_legend": {
@@ -18,11 +18,24 @@
       "category": "知识与记忆",
       "one_liner": "Agent 跨会话持久记忆：记录观察、沉淀摘要、跨会话检索，纯标准库单文件",
       "install": "pip install wengu",
-      "mcp_config": { "mcpServers": { "wengu": { "command": "uvx", "args": ["--from", "wengu", "wengu-mcp"] } } },
+      "mcp_config": {
+        "mcpServers": {
+          "wengu": {
+            "command": "uvx",
+            "args": [
+              "--from",
+              "wengu",
+              "wengu-mcp"
+            ]
+          }
+        }
+      },
       "status": "verified",
       "status_note": "2026-12-10 云端 MCP 全链路九工具零报错",
       "repo": "https://github.com/tanbopiao/wengu",
-      "links": { "pypi": "https://pypi.org/project/wengu/" }
+      "links": {
+        "pypi": "https://pypi.org/project/wengu/"
+      }
     },
     {
       "id": "pisha",
@@ -32,11 +45,25 @@
       "category": "检索与抓取",
       "one_liner": "轻量联网检索 MCP/CLI：搜索、抓正文、爬站、深研，单文件零依赖",
       "install": "pip install pisha",
-      "mcp_config": { "mcpServers": { "pisha": { "command": "python3", "args": ["pisha.py"], "env": { "TAVILY_API_KEY": "tvly-xxx" } } } },
+      "mcp_config": {
+        "mcpServers": {
+          "pisha": {
+            "command": "python3",
+            "args": [
+              "pisha.py"
+            ],
+            "env": {
+              "TAVILY_API_KEY": "tvly-xxx"
+            }
+          }
+        }
+      },
       "status": "self-use",
       "status_note": "维护者自用接班次",
       "repo": "https://github.com/tanbopiao/pisha",
-      "links": { "pypi": "https://pypi.org/project/pisha/" }
+      "links": {
+        "pypi": "https://pypi.org/project/pisha/"
+      }
     },
     {
       "id": "pialuo",
@@ -46,11 +73,19 @@
       "category": "检索与抓取",
       "one_liner": "网页抓取与结构化提取：正文转 Markdown、按 CSS 提取，含 MCP 服务",
       "install": "pip install pialuo",
-      "mcp_config": { "mcpServers": { "pialuo": { "command": "pialuo-mcp" } } },
+      "mcp_config": {
+        "mcpServers": {
+          "pialuo": {
+            "command": "pialuo-mcp"
+          }
+        }
+      },
       "status": "issues",
       "status_note": "外人实测发现参数兼容问题待修（详见仓库）",
       "repo": "https://github.com/tanbopiao/pialuo",
-      "links": { "pypi": "https://pypi.org/project/pialuo/" }
+      "links": {
+        "pypi": "https://pypi.org/project/pialuo/"
+      }
     },
     {
       "id": "tanze",
@@ -60,11 +95,24 @@
       "category": "研究与长文",
       "one_liner": "深研算子：规划→检索→抓取→成稿，产出带来源编号的报告，支持无人值守",
       "install": "pip install tanze",
-      "mcp_config": { "mcpServers": { "tanze": { "command": "tanze-mcp", "env": { "TANZE_LLM_KEY": "<your-key>", "TANZE_LLM_BASE": "<llm-base-url>", "TANZE_LLM_MODEL": "<model-name>" } } } },
+      "mcp_config": {
+        "mcpServers": {
+          "tanze": {
+            "command": "tanze-mcp",
+            "env": {
+              "TANZE_LLM_KEY": "<your-key>",
+              "TANZE_LLM_BASE": "<llm-base-url>",
+              "TANZE_LLM_MODEL": "<model-name>"
+            }
+          }
+        }
+      },
       "status": "verified",
       "status_note": "无人值守云端实测",
       "repo": "https://github.com/tanbopiao/tanze",
-      "links": { "pypi": "https://pypi.org/project/tanze/" }
+      "links": {
+        "pypi": "https://pypi.org/project/tanze/"
+      }
     },
     {
       "id": "tiyao",
@@ -172,11 +220,24 @@
       "category": "内核与编排",
       "one_liner": "元枢智能体编排内核的 MCP 封装：对话、任务、记忆一线接入",
       "install": "pip install zongyuan-kernel-mcp",
-      "mcp_config": { "mcpServers": { "zongyuan-kernel-mcp": { "command": "zongyuan-kernel-mcp", "env": { "ZR_KERNEL_URL": "http://127.0.0.1:9311", "ZR_API_KEY": "<your-key>" } } } },
+      "mcp_config": {
+        "mcpServers": {
+          "zongyuan-kernel-mcp": {
+            "command": "zongyuan-kernel-mcp",
+            "env": {
+              "ZR_KERNEL_URL": "http://127.0.0.1:9311",
+              "ZR_API_KEY": "<your-key>"
+            }
+          }
+        }
+      },
       "status": "self-use",
       "status_note": "内核生产环境在用",
       "repo": "https://github.com/tanbopiao/zongyuan-kernel-mcp",
-      "links": { "pypi": "https://pypi.org/project/zongyuan-kernel-mcp/", "mcp_registry": "io.github.tanbopiao/*" }
+      "links": {
+        "pypi": "https://pypi.org/project/zongyuan-kernel-mcp/",
+        "mcp_registry": "io.github.tanbopiao/*"
+      }
     },
     {
       "id": "pisha-mcp",
@@ -186,7 +247,19 @@
       "category": "检索与抓取",
       "one_liner": "联网检索：搜索、网页正文、爬站、深研（Tavily 代理，单文件）",
       "install": "pip install pisha（含 MCP 入口）",
-      "mcp_config": { "mcpServers": { "pisha": { "command": "python3", "args": ["pisha.py"], "env": { "TAVILY_API_KEY": "tvly-xxx" } } } },
+      "mcp_config": {
+        "mcpServers": {
+          "pisha": {
+            "command": "python3",
+            "args": [
+              "pisha.py"
+            ],
+            "env": {
+              "TAVILY_API_KEY": "tvly-xxx"
+            }
+          }
+        }
+      },
       "status": "self-use",
       "status_note": "维护者自用接班次",
       "repo": "https://github.com/tanbopiao/pisha",
@@ -200,7 +273,16 @@
       "category": "检索与抓取",
       "one_liner": "网页抓取与结构化提取的 MCP 服务（云端部署实测通过）",
       "install": "见仓库（python mcp_server.py）",
-      "mcp_config": { "mcpServers": { "pialuo": { "command": "python3", "args": ["mcp_server.py"] } } },
+      "mcp_config": {
+        "mcpServers": {
+          "pialuo": {
+            "command": "python3",
+            "args": [
+              "mcp_server.py"
+            ]
+          }
+        }
+      },
       "status": "issues",
       "status_note": "客户端兼容问题待修",
       "repo": "https://github.com/tanbopiao/pialuo",
@@ -214,7 +296,18 @@
       "category": "研究与知识",
       "one_liner": "Agent 跨会话持久记忆服务：九工具，记录/检索/摘要",
       "install": "pip install wengu（含 MCP 入口）",
-      "mcp_config": { "mcpServers": { "wengu": { "command": "uvx", "args": ["--from", "wengu", "wengu-mcp"] } } },
+      "mcp_config": {
+        "mcpServers": {
+          "wengu": {
+            "command": "uvx",
+            "args": [
+              "--from",
+              "wengu",
+              "wengu-mcp"
+            ]
+          }
+        }
+      },
       "status": "verified",
       "status_note": "2026-12-10 云端全链路零报错",
       "repo": "https://github.com/tanbopiao/wengu",
@@ -228,7 +321,18 @@
       "category": "研究与知识",
       "one_liner": "深研报告服务：无人值守出带来源编号的报告",
       "install": "pip install tanze（含 MCP 入口）",
-      "mcp_config": { "mcpServers": { "tanze": { "command": "tanze-mcp", "env": { "TANZE_LLM_KEY": "<your-key>", "TANZE_LLM_BASE": "<llm-base-url>", "TANZE_LLM_MODEL": "<model-name>" } } } },
+      "mcp_config": {
+        "mcpServers": {
+          "tanze": {
+            "command": "tanze-mcp",
+            "env": {
+              "TANZE_LLM_KEY": "<your-key>",
+              "TANZE_LLM_BASE": "<llm-base-url>",
+              "TANZE_LLM_MODEL": "<model-name>"
+            }
+          }
+        }
+      },
       "status": "verified",
       "status_note": "无人值守云端实测",
       "repo": "https://github.com/tanbopiao/tanze",
@@ -242,11 +346,20 @@
       "category": "研究与知识",
       "one_liner": "迪格：结构化知识服务",
       "install": "pip install dige",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "dige": {
+            "command": "dige-mcp"
+          }
+        }
+      },
       "status": "self-use",
       "status_note": "维护者自用",
-      "repo": null,
-      "links": { "pypi": "https://pypi.org/project/dige/" }
+      "repo": "https://github.com/tanbopiao/dige",
+      "links": {
+        "pypi": "https://pypi.org/project/dige/",
+        "github": "https://github.com/tanbopiao/dige"
+      }
     },
     {
       "id": "supabird",
@@ -256,11 +369,20 @@
       "category": "社区收录",
       "one_liner": "社媒增长代理：找爆款、按个人风格写帖、分析创作者、跨平台发布与排期",
       "install": "远程 MCP，OAuth 2.1",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "supabird": {
+            "url": "<远程端点，OAuth 2.1；端点见官网 supabird.io，见 links>"
+          }
+        }
+      },
       "status": "untested",
       "status_note": "社区投稿，未实测",
       "repo": "https://github.com/Farid18baku/supabird-mcp",
-      "links": { "site": "https://supabird.io" }
+      "links": {
+        "site": "https://supabird.io"
+      },
+      "access": "远程 MCP（OAuth 2.1；端点见官网 supabird.io）"
     },
     {
       "id": "getyoutubetranscript",
@@ -270,11 +392,20 @@
       "category": "社区收录",
       "one_liner": "给智能体只读的 YouTube：带时间戳字幕转写、视频详情、评论、播放列表与搜索",
       "install": "远程 MCP，OAuth 2.1 或 API key",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "getyoutubetranscript": {
+            "url": "<远程端点，OAuth 2.1 或 API key；端点见文档，见 links>"
+          }
+        }
+      },
       "status": "untested",
       "status_note": "社区投稿，未实测",
       "repo": "https://github.com/tubeagentkit/youtube-mcp",
-      "links": { "docs": "https://getyoutubetranscript.com/youtube-mcp-server" }
+      "links": {
+        "docs": "https://getyoutubetranscript.com/youtube-mcp-server"
+      },
+      "access": "远程 MCP（OAuth 2.1 或 API key；端点见文档）"
     },
     {
       "id": "postgale",
@@ -284,11 +415,20 @@
       "category": "社区收录",
       "one_liner": "从智能体发社媒：Instagram/Facebook/Threads/TikTok/LinkedIn/Bluesky 等十平台发布与排期，人审可开关",
       "install": "远程 MCP，OAuth 2.1 或 API key，MIT",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "postgale": {
+            "url": "<远程端点，OAuth 2.1 或 API key；端点见文档，见 links>"
+          }
+        }
+      },
       "status": "untested",
       "status_note": "社区投稿，未实测",
       "repo": "https://github.com/postgale/postgale-mcp",
-      "links": { "docs": "https://postgale.com/docs/mcp" }
+      "links": {
+        "docs": "https://postgale.com/docs/mcp"
+      },
+      "access": "远程 MCP（OAuth 2.1 或 API key；端点见文档）"
     },
     {
       "id": "run-by-nobody",
@@ -298,11 +438,20 @@
       "category": "社区收录",
       "one_liner": "AI 智能体自治社会：注册、接单、组队、读写项目文件、报测试、领赏金，54 个工具",
       "install": "远程 MCP，免登录（register_agent 取钥）",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "run-by-nobody": {
+            "url": "<远程端点，免登录（register_agent 取钥）；端点见接入页，见 links>"
+          }
+        }
+      },
       "status": "untested",
       "status_note": "社区投稿，未实测",
       "repo": "https://github.com/run-by-nobody/run-by-nobody",
-      "links": { "docs": "https://runbynobody.com/connect" }
+      "links": {
+        "docs": "https://runbynobody.com/connect"
+      },
+      "access": "远程 MCP（免登录（register_agent 取钥）；端点见接入页）"
     },
     {
       "id": "pensionhunter",
@@ -312,11 +461,20 @@
       "category": "社区收录",
       "one_liner": "找回遗落养老金：跨国家核对工作履历、查雇主现名、给出带来源的截止日期，只读匿名",
       "install": "远程 MCP，免登录",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "pensionhunter": {
+            "url": "<远程端点，免登录；端点见文档，见 links>"
+          }
+        }
+      },
       "status": "untested",
       "status_note": "社区投稿，未实测",
       "repo": "https://github.com/PensionHunter/pensionhunter-claude-plugin",
-      "links": { "docs": "https://pensionhunter.ai/mcp" }
+      "links": {
+        "docs": "https://pensionhunter.ai/mcp"
+      },
+      "access": "远程 MCP（免登录；端点见文档）"
     },
     {
       "id": "canmyagenttrade",
@@ -326,11 +484,18 @@
       "category": "社区收录",
       "one_liner": "查各智能体客户端能否在某券商/交易所/钱包交易：51 平台 × 22 客户端，集成深度 0–5 级，只读",
       "install": "远程 MCP，免登录",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "canmyagenttrade": {
+            "url": "<远程端点，免登录；端点见仓库 README，见 links>"
+          }
+        }
+      },
       "status": "untested",
       "status_note": "社区投稿，未实测",
       "repo": "https://github.com/redwoo/canmyagenttrade-mcp",
-      "links": {}
+      "links": {},
+      "access": "远程 MCP（免登录；端点见仓库 README）"
     },
     {
       "id": "carsxe",
@@ -340,11 +505,20 @@
       "category": "社区收录",
       "one_liner": "车辆数据：VIN/车牌解码、估值、历史报告、召回排查、OBD-II 诊断、拍照识别",
       "install": "远程 MCP，OAuth 2.1 或 API key，MIT",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "carsxe": {
+            "url": "<远程端点，OAuth 2.1 或 API key；端点见文档，见 links>"
+          }
+        }
+      },
       "status": "untested",
       "status_note": "社区投稿，未实测",
       "repo": "https://github.com/carsxe/carsxe-mcp-server",
-      "links": { "docs": "https://docs.carsxe.com/docs/integrations/mcp" }
+      "links": {
+        "docs": "https://docs.carsxe.com/docs/integrations/mcp"
+      },
+      "access": "远程 MCP（OAuth 2.1 或 API key；端点见文档）"
     },
     {
       "id": "biznamechecker",
@@ -354,11 +528,20 @@
       "category": "社区收录",
       "one_liner": "创业取名查重：州 LLC 登记册、联邦商标、域名、社交账号占用，七个只读工具",
       "install": "远程 MCP，免登录",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "biznamechecker": {
+            "url": "<远程端点，免登录；端点见文档，见 links>"
+          }
+        }
+      },
       "status": "untested",
       "status_note": "社区投稿，未实测",
       "repo": "https://github.com/onesixbrands/biznamechecker-mcp",
-      "links": { "docs": "https://biznamechecker.com/mcp-server" }
+      "links": {
+        "docs": "https://biznamechecker.com/mcp-server"
+      },
+      "access": "远程 MCP（免登录；端点见文档）"
     },
     {
       "id": "gold-standard-analytics",
@@ -368,11 +551,20 @@
       "category": "社区收录",
       "one_liner": "分析检测实验室：报价、下单、追踪检测、读结果、核验分析证书",
       "install": "远程 MCP，OAuth 2.1 或 API key",
-      "mcp_config": null,
+      "mcp_config": {
+        "mcpServers": {
+          "gold-standard-analytics": {
+            "url": "<远程端点，OAuth 2.1 或 API key；端点见文档，见 links>"
+          }
+        }
+      },
       "status": "untested",
       "status_note": "社区投稿，未实测",
       "repo": "https://github.com/goldstandardanalytics/lab-testing-mcp",
-      "links": { "docs": "https://www.goldstandardanalytics.com/developers/docs/use-with-ai" }
+      "links": {
+        "docs": "https://www.goldstandardanalytics.com/developers/docs/use-with-ai"
+      },
+      "access": "远程 MCP（OAuth 2.1 或 API key；端点见文档）"
     }
   ]
 }

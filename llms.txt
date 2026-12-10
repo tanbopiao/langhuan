@@ -9,7 +9,7 @@
 
 ## 机器可读（智能体优先）
 
-- [catalog.json](catalog/catalog.json)：全部收录的结构化清单，字段含名称、中文名、类型、安装方式、MCP 配置片段、实测状态、仓库链接
+- [catalog.json](catalog/catalog.json)：全部收录的结构化清单，字段含名称、中文名、类型、安装方式、MCP 配置片段、实测状态、仓库链接。mcp/remote-mcp 类型必含 mcp_config（本地为 mcpServers 命令配置，远程为端点与鉴权说明）；skill 类型为 SKILL.md 技能，无 MCP 配置，接入方式见 install
 - [MCP 查询端点](mcp_server.py)：用 MCP 协议直接查询本目录，工具 `search`（关键词+类型/分类/状态过滤）、`list`（列条目）、`detail`（单条完整信息含 MCP 配置片段）；纯标准库单文件，接入片段：
 
 ```json
