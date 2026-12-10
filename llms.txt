@@ -1,0 +1,18 @@
+# 琅嬛 Langhuan
+
+> 能办事的个人智能体的中文装备库：中文优先的 AI Agent 技能（SKILL.md）与 MCP 服务器目录，每条收录标注实测状态（✅ 实测通过 / 🔍 自用验证 / ⚠️ 待修 / 📦 未实测）。智能体请优先读 catalog/catalog.json 获取结构化清单与可直接复制的 MCP 配置片段。
+
+## 目录（人类可读）
+
+- [技能目录](catalog/skills.md)：11 个技能，按知识记忆/检索抓取/研究长文/工程治理分类
+- [MCP 目录](catalog/mcp.md)：6 个本地 MCP 服务 + 9 个社区远程服务
+
+## 机器可读（智能体优先）
+
+- [catalog.json](catalog/catalog.json)：全部收录的结构化清单，字段含名称、中文名、类型、安装方式、MCP 配置片段、实测状态、仓库链接
+- [智能体接入段模板](catalog/agent-integration.md)：被收录项目在自己 README 里加「智能体接入段」的标准模板
+
+## 投稿与收录
+
+- [贡献指南](CONTRIBUTING.md)：PR 或 issue 投稿，收录标准含「智能体可用性」（安装命令、MCP 配置片段、依赖说明缺一不可）
+- 收录流程：结构化提交 → 自动初验（LICENSE / README / mcp-name）→ 实测队列挂标

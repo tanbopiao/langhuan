@@ -1,6 +1,6 @@
-# 琅嬛 · 中文智能体技能与 MCP 目录
+# 琅嬛 · 能办事的个人智能体的中文装备库
 
-> 天帝藏书阁，藏天下技能。中文优先的 AI Agent 技能（Skills）与 MCP 服务器目录，每条收录均标注实测状态。
+> 天帝藏书阁，藏天下技能。中文优先的 AI Agent 技能（Skills）与 MCP 服务器目录，每条收录均标注实测状态。页面给人看，接口给智能体用：智能体请从 [llms.txt](llms.txt) 进入，结构化清单见 [catalog/catalog.json](catalog/catalog.json)。
 
 投稿 | [贡献指南](CONTRIBUTING.md)
 
@@ -16,6 +16,8 @@
 
 - [技能目录 catalog/skills.md](catalog/skills.md)
 - [MCP 目录 catalog/mcp.md](catalog/mcp.md)
+- [结构化清单 catalog/catalog.json](catalog/catalog.json)（智能体优先读取）
+- [智能体入口 llms.txt](llms.txt)
 
 ## 投稿
 
@@ -29,6 +31,7 @@
 - 真实可用：仓库可克隆、包可安装、服务可握手。
 - 有出处：开源许可证齐全，注明上游与致谢。
 - 说明清楚：安装方式、依赖、边界（需要什么账号、外发什么数据）写明白。
+- 智能体可用性：安装命令、MCP 配置片段、依赖说明，缺一不可收录（模板见 [catalog/agent-integration.md](catalog/agent-integration.md)）。
 
 ## English
 
