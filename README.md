@@ -1,0 +1,39 @@
+# 琅嬛 · 中文智能体技能与 MCP 目录
+
+> 天帝藏书阁，藏天下技能。中文优先的 AI Agent 技能（Skills）与 MCP 服务器目录，每条收录均标注实测状态。
+
+投稿 | [贡献指南](CONTRIBUTING.md)
+
+## 这是什么
+
+智能体技能生态几乎全是英文的。琅嬛做三件别人没做的事：
+
+1. **中文优先**：技能与 MCP 的说明、分类、检索全部中文，双语对照关键信息。
+2. **实测认证**：每条收录都经过无背景新用户实测（安装 → 握手 → 真实调用），目录里明确标注 ✅ 实测通过 / 🔍 自用验证 / ⚠️ 待修，不挂「实测通过」的条目不冒充能跑通。
+3. **技能与 MCP 都收**：Claude Code / Codex / Cursor / Gemini CLI 的 SKILL.md 技能，以及 MCP 服务器，一个目录全覆盖。
+
+## 目录
+
+- [技能目录 catalog/skills.md](catalog/skills.md)
+- [MCP 目录 catalog/mcp.md](catalog/mcp.md)
+
+## 投稿
+
+- 技能：开 PR 往 `catalog/skills.md` 加一行，或开 issue 附仓库链接。
+- MCP：开 PR 往 `catalog/mcp.md` 加一行，或开 issue。
+- 无需 issue 即可直接开 PR；独立改动分开 PR。
+- 维护者会对每条投稿做实测验证，通过后挂 ✅ 标记。实测不通过的会说明原因，欢迎修复后重投。
+
+## 收录标准
+
+- 真实可用：仓库可克隆、包可安装、服务可握手。
+- 有出处：开源许可证齐全，注明上游与致谢。
+- 说明清楚：安装方式、依赖、边界（需要什么账号、外发什么数据）写明白。
+
+## English
+
+**Langhuan** — a Chinese-first catalog of AI agent skills (SKILL.md) and MCP servers. Every entry is labeled with a verified test status: ✅ verified by a fresh-user end-to-end test, 🔍 self-use validated, or ⚠️ known issues. Submissions welcome via PR or issue.
+
+## License
+
+MIT
