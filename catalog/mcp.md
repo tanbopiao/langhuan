@@ -25,6 +25,24 @@
 
 ---
 
+## 社区收录 · 远程服务（未实测）
+
+> 以下条目来自社区投稿，均标注 📦 未实测：目录只引用不复制代码，实测排期后逐条补标记。远程服务接入前请自行确认其隐私条款与数据边界。
+
+| 服务 | 一句话 | 接入 | 实测 | 出处 |
+|---|---|---|---|---|
+| SupaBird | 社媒增长代理：找爆款、按个人风格写帖、分析创作者、跨平台发布与排期 | 远程 MCP，OAuth 2.1 | 📦 | [GitHub](https://github.com/Farid18baku/supabird-mcp) · [官网](https://supabird.io) |
+| GetYouTubeTranscript | 给智能体只读的 YouTube：带时间戳字幕转写、视频详情、评论、播放列表与搜索 | 远程 MCP，OAuth 2.1 或 API key | 📦 | [GitHub](https://github.com/tubeagentkit/youtube-mcp) · [文档](https://getyoutubetranscript.com/youtube-mcp-server) |
+| Postgale | 从智能体发社媒：Instagram/Facebook/Threads/TikTok/LinkedIn/Bluesky 等十平台发布与排期，人审可开关 | 远程 MCP，OAuth 2.1 或 API key，MIT | 📦 | [GitHub](https://github.com/postgale/postgale-mcp) · [文档](https://postgale.com/docs/mcp) |
+| Run by Nobody | AI 智能体自治社会：注册、接单、组队、读写项目文件、报测试、领赏金，54 个工具 | 远程 MCP，免登录（register_agent 取钥） | 📦 | [GitHub](https://github.com/run-by-nobody/run-by-nobody) · [接入](https://runbynobody.com/connect) |
+| PensionHunter | 找回遗落养老金：跨国家核对工作履历、查雇主现名、给出带来源的截止日期，只读匿名 | 远程 MCP，免登录 | 📦 | [GitHub](https://github.com/PensionHunter/pensionhunter-claude-plugin) · [文档](https://pensionhunter.ai/mcp) |
+| Can My Agent Trade? | 查各智能体客户端能否在某券商/交易所/钱包交易：51 平台 × 22 客户端，集成深度 0–5 级，只读 | 远程 MCP，免登录 | 📦 | [GitHub](https://github.com/redwoo/canmyagenttrade-mcp) |
+| CarsXE | 车辆数据：VIN/车牌解码、估值、历史报告、召回排查、OBD-II 诊断、拍照识别 | 远程 MCP，OAuth 2.1 或 API key，MIT | 📦 | [GitHub](https://github.com/carsxe/carsxe-mcp-server) · [文档](https://docs.carsxe.com/docs/integrations/mcp) |
+| BizNameChecker | 创业取名查重：州 LLC 登记册、联邦商标、域名、社交账号占用，七个只读工具 | 远程 MCP，免登录 | 📦 | [GitHub](https://github.com/onesixbrands/biznamechecker-mcp) · [文档](https://biznamechecker.com/mcp-server) |
+| Gold Standard Analytics | 分析检测实验室：报价、下单、追踪检测、读结果、核验分析证书 | 远程 MCP，OAuth 2.1 或 API key | 📦 | [GitHub](https://github.com/goldstandardanalytics/lab-testing-mcp) · [文档](https://www.goldstandardanalytics.com/developers/docs/use-with-ai) |
+
+---
+
 ## 投稿 MCP
 
 开 PR 在对应分类表加一行，字段照抄现有格式；实测列留空，维护者实测后补标记。需要说明传输方式（stdio/HTTP）、鉴权要求和外发数据边界。
