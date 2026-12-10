@@ -18,11 +18,12 @@
 - [MCP 目录 catalog/mcp.md](catalog/mcp.md)
 - [结构化清单 catalog/catalog.json](catalog/catalog.json)（智能体优先读取）
 - [智能体入口 llms.txt](llms.txt)
+- [MCP 查询端点 mcp_server.py](mcp_server.py)：智能体可直接用 MCP 协议查询本目录（`search` / `list` / `detail` 三个工具），纯标准库单文件，配置片段见文件头注释
 
 ## 投稿
 
-- 技能：开 PR 往 `catalog/skills.md` 加一行，或开 issue 附仓库链接。
-- MCP：开 PR 往 `catalog/mcp.md` 加一行，或开 issue。
+- 技能：开 PR 往 `catalog/skills.md` 加一行，或用「收录申请」issue 模板提交（提交后自动初验字段与 MCP 配置片段）。
+- MCP：开 PR 往 `catalog/mcp.md` 加一行，或用「收录申请」issue 模板提交。
 - 无需 issue 即可直接开 PR；独立改动分开 PR。
 - 维护者会对每条投稿做实测验证，通过后挂 ✅ 标记。实测不通过的会说明原因，欢迎修复后重投。
 

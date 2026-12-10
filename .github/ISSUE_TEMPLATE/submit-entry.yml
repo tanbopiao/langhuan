@@ -1,0 +1,65 @@
+name: 收录申请 · Submit an entry
+description: 提交技能、MCP 服务或远程服务到琅嬛目录，提交后自动初验
+labels: ["submission"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: 类型
+      options:
+        - skill（技能 / SKILL.md）
+        - mcp（本地 MCP 服务器）
+        - remote-mcp（远程 MCP 服务）
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 名称
+      description: 项目名，可附中文名，如「wengu（温故）」
+    validations:
+      required: true
+  - type: input
+    id: one_liner
+    attributes:
+      label: 一句话
+      description: 说清解决什么问题，不写营销词
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: 安装方式
+      description: 可复制的安装命令或入口，如 pip install xxx
+    validations:
+      required: true
+  - type: textarea
+    id: mcp_config
+    attributes:
+      label: MCP 配置片段
+      description: 可直接复制进客户端 mcpServers 的 JSON 配置；远程服务写端点与鉴权方式。缺此字段不予收录
+      placeholder: |
+        {
+          "mcpServers": {
+            "your-server": {
+              "command": "uvx",
+              "args": ["your-server-mcp"]
+            }
+          }
+        }
+    validations:
+      required: true
+  - type: textarea
+    id: deps
+    attributes:
+      label: 依赖说明
+      description: 运行环境、账号/密钥需求、外发数据边界
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: 出处
+      description: GitHub 仓库链接；有 PyPI/npm/Registry 一并附上
+    validations:
+      required: true

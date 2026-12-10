@@ -10,9 +10,24 @@
 ## 机器可读（智能体优先）
 
 - [catalog.json](catalog/catalog.json)：全部收录的结构化清单，字段含名称、中文名、类型、安装方式、MCP 配置片段、实测状态、仓库链接
+- [MCP 查询端点](mcp_server.py)：用 MCP 协议直接查询本目录，工具 `search`（关键词+类型/分类/状态过滤）、`list`（列条目）、`detail`（单条完整信息含 MCP 配置片段）；纯标准库单文件，接入片段：
+
+```json
+{
+  "mcpServers": {
+    "langhuan": {
+      "command": "python3",
+      "args": ["/path/to/langhuan/mcp_server.py"]
+    }
+  }
+}
+```
+
 - [智能体接入段模板](catalog/agent-integration.md)：被收录项目在自己 README 里加「智能体接入段」的标准模板
 
 ## 投稿与收录
 
+- 克隆本仓库：`git clone https://github.com/tanbopiao/langhuan.git`（默认分支 master）
 - [贡献指南](CONTRIBUTING.md)：PR 或 issue 投稿，收录标准含「智能体可用性」（安装命令、MCP 配置片段、依赖说明缺一不可）
-- 收录流程：结构化提交 → 自动初验（LICENSE / README / mcp-name）→ 实测队列挂标
+- 收录申请：用 issue 模板「收录申请 · Submit an entry」提交，机器人自动初验字段齐全性与 MCP 配置片段（JSON 可解析且含 mcpServers），初验通过挂 `validated` 标签进入实测队列
+- 收录流程：结构化提交 → 自动初验（字段 / MCP 配置片段 / 出处）→ 实测队列挂标

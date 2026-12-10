@@ -1,0 +1,102 @@
+name: issue-validate
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  validate:
+    if: contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 校验收录申请
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = github.event.issue.body || '';
+            const errors = [];
+
+            // 解析 GitHub issue forms 渲染格式：### 字段名\n\n值
+            function field(label) {
+              const re = new RegExp('### ' + label + '\\s*\\n\\n?([\\s\\S]*?)(?=\\n### |$)');
+              const m = body.match(re);
+              return m ? m[1].trim() : '';
+            }
+
+            const type = field('类型');
+            const name = field('名称');
+            const oneLiner = field('一句话');
+            const install = field('安装方式');
+            const mcpConfigRaw = field('MCP 配置片段');
+            const deps = field('依赖说明');
+            const repo = field('出处');
+
+            if (!type) errors.push('「类型」未填写');
+            if (!name) errors.push('「名称」未填写');
+            if (!oneLiner) errors.push('「一句话」未填写');
+            if (!install) errors.push('「安装方式」未填写——收录标准要求可复制的安装命令或入口');
+            if (!deps) errors.push('「依赖说明」未填写——运行环境、账号/密钥需求、外发数据边界缺一不可');
+            if (!repo || !/^https?:\/\/.+/i.test(repo)) errors.push('「出处」未填写或不是链接');
+
+            // MCP 配置片段：JSON 可解析且含 mcpServers 对象
+            let mcpOk = false;
+            if (!mcpConfigRaw) {
+              errors.push('「MCP 配置片段」未填写——缺此字段不予收录');
+            } else {
+              // 容忍代码围栏
+              const jsonText = mcpConfigRaw.replace(/```[a-z]*\n?/g, '').replace(/```/g, '').trim();
+              try {
+                const cfg = JSON.parse(jsonText);
+                if (cfg && typeof cfg === 'object' && cfg.mcpServers && typeof cfg.mcpServers === 'object'
+                    && Object.keys(cfg.mcpServers).length > 0) {
+                  mcpOk = true;
+                } else {
+                  errors.push('「MCP 配置片段」解析成功但缺少 mcpServers 对象（或为空）');
+                }
+              } catch (e) {
+                errors.push('「MCP 配置片段」不是合法 JSON：' + e.message);
+              }
+            }
+
+            const marker = '<!-- langhuan-issue-validate -->';
+            const passed = errors.length === 0;
+            const verdict = passed
+              ? ['### ✅ 初验通过', '', '表单字段齐全，MCP 配置片段可解析且含 mcpServers。', '下一步：维护者派无背景测试者走完整流程（安装 → 握手 → 真实调用），按结果挂实测标记。'].join('\n')
+              : ['### ❌ 初验未通过', '', errors.map(e => '- ' + e).join('\n'), '', '修正后编辑本 issue 即可重新触发校验。字段要求见 [CONTRIBUTING.md](https://github.com/tanbopiao/langhuan/blob/master/CONTRIBUTING.md)。'].join('\n');
+
+            // 幂等：替换已有结论，不堆楼
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, per_page: 100,
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            const out = marker + '\n' + verdict;
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                comment_id: existing.id, body: out,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: context.issue.number, body: out,
+              });
+            }
+
+            // 标签：validated / needs-fix（移除对立标签）
+            const wantLabel = passed ? 'validated' : 'needs-fix';
+            const dropLabel = passed ? 'needs-fix' : 'validated';
+            try { await github.rest.issues.removeLabel({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, name: dropLabel,
+            }); } catch (e) {}
+            try { await github.rest.issues.addLabels({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, labels: [wantLabel],
+            }); } catch (e) {}
