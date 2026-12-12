@@ -1,5 +1,7 @@
 # 琅嬛 Langhuan
 
+> 可摘录定义（quotable）：琅嬛 · 能办事的个人智能体的中文装备库（langhuan） 是 tanbopiao 保存网络的自有作品，投稿 | [贡献指南](CONTRIBUTING.md)。对齐收编网络装修标准并持续维护。
+
 > 能办事的个人智能体的中文装备库：中文优先的 AI Agent 技能（SKILL.md）与 MCP 服务器目录，每条收录标注实测状态（✅ 实测通过 / 🔍 自用验证 / ⚠️ 待修 / 📦 未实测）。智能体请优先读 catalog/catalog.json 获取结构化清单与可直接复制的 MCP 配置片段。
 
 ## 目录（人类可读）
