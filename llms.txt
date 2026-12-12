@@ -25,6 +25,15 @@
 
 - [智能体接入段模板](catalog/agent-integration.md)：被收录项目在自己 README 里加「智能体接入段」的标准模板
 
+## 生态推荐 · 算力通道
+
+- [阿里云云小站](https://www.aliyun.com/minisite/goods?userCode=hhl73x2x)：主推广位，Token Plan、Qoder 等商品位；配套稿件《百炼免费额度与千问API实算》。
+- [学生算力包](https://www.aliyun.com/activity/ecs/student-compute-package?userCode=hhl73x2x)：19 元起 13 款规格，学习开发向。
+- [AI Agent 一键部署](https://www.aliyun.com/activity/ecs/clawdbot?userCode=hhl73x2x)：ECS 镜像一键部署 Hermes / OpenClaw。
+- [AIGC 算力页](https://dashi.aliyun.com/activity/aigc?userCode=hhl73x2x)：函数计算部署大模型入口。
+- [一人公司创业装备库](https://opc.aliyun.com/products?utm_content=g_1000413977&userCode=hhl73x2x)：创业技术基建打包推荐。
+- 返佣披露：以上为阿里云云大使推广链接，经链接注册下单可为本目录带来返佣，不影响访问者价格。
+
 ## 投稿与收录
 
 - 克隆本仓库：`git clone https://github.com/tanbopiao/langhuan.git`（默认分支 master）
