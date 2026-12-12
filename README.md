@@ -34,10 +34,6 @@
 - 说明清楚：安装方式、依赖、边界（需要什么账号、外发什么数据）写明白。
 - 智能体可用性：安装命令、MCP 配置片段、依赖说明，缺一不可收录（模板见 [catalog/agent-integration.md](catalog/agent-integration.md)）。
 
-## 生态推荐 · 算力通道
-
-目录本身不收费，维护靠各类长期合作。跑不动本地大模型时，可以看看我们维护的[阿里云算力通道](https://www.aliyun.com/minisite/goods?userCode=hhl73x2x)（云小站特惠、学生算力包、AI Agent 一键部署镜像等入口，[返佣披露](https://tanbopiao.github.io/#算力通道)：经链接注册下单可为本目录带来返佣，不影响你的价格）。
-
 ## English
 
 **Langhuan** — a Chinese-first catalog of AI agent skills (SKILL.md) and MCP servers. Every entry is labeled with a verified test status: ✅ verified by a fresh-user end-to-end test, 🔍 self-use validated, or ⚠️ known issues. Submissions welcome via PR or issue.
@@ -45,9 +41,3 @@
 ## License
 
 MIT
-
-
-## Contact / 联系
-
-- Email: [195162494@qq.com](mailto:195162494@qq.com)
-- Website / 官网: [huodouai.com](https://www.huodouai.com)
